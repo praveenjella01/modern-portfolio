@@ -15,9 +15,9 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "Ethan Smith | Portfolio",
+  title: "Jella Praveen | Full Stack Developer",
   description:
-    "Ethan Smith is a Full-stack web developer with 10+ years of experience.",
+    "Jella Praveen — Full Stack Developer and B.Tech CSE student at HITM, Hyderabad. Portfolio of web, cloud, IoT and software projects.",
   keywords: [
     "react",
     "next",
@@ -25,17 +25,15 @@ export const metadata: Metadata = {
     "html",
     "css",
     "javascript",
-    "js",
-    "modern-ui",
-    "modern-ux",
     "portfolio",
-    "framer-motion",
-    "react-hot-toast",
-    "resend",
-    "3d-website",
-    "particle-effect",
+    "full stack developer",
+    "jella praveen",
+    "cse student",
+    "hyderabad",
+    "IoT",
+    "aws",
   ],
-  authors: [{ name: "Sanidhya Kumar Verma" }],
+  authors: [{ name: "Jella Praveen" }],
   other: {
     "theme-color": "#f13024",
   },

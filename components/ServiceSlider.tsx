@@ -1,13 +1,12 @@
 "use client";
 
 import {
-  RxCrop,
-  RxPencil2,
   RxDesktop,
-  RxReader,
   RxRocket,
   RxArrowTopRight,
+  RxCode,
 } from "react-icons/rx";
+import { MdSecurity, MdCloud } from "react-icons/md";
 import type { IconType } from "react-icons";
 import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -22,29 +21,34 @@ const serviceData: {
   description: string;
 }[] = [
   {
-    Icon: RxCrop,
-    title: "Branding",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  },
-  {
-    Icon: RxPencil2,
-    title: "Design",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  },
-  {
     Icon: RxDesktop,
-    title: "Development",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    title: "Frontend Development",
+    description:
+      "Building responsive, accessible UIs with HTML, CSS, React and Vite — clean interfaces that work on any screen.",
   },
   {
-    Icon: RxReader,
-    title: "Copywriting",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    Icon: RxCode,
+    title: "Full Stack Projects",
+    description:
+      "Developing end-to-end web applications using JavaScript, React and backend APIs, deployed on Vercel.",
   },
   {
     Icon: RxRocket,
-    title: "SEO",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    title: "IoT Systems",
+    description:
+      "Designing hardware-integrated projects using NodeMCU ESP8266, ultrasonic sensors and mobile notifications.",
+  },
+  {
+    Icon: MdCloud,
+    title: "Cloud Computing",
+    description:
+      "Applying AWS fundamentals — compute, storage and networking — to build and deploy scalable cloud solutions.",
+  },
+  {
+    Icon: MdSecurity,
+    title: "Cybersecurity",
+    description:
+      "Understanding security fundamentals: threat modelling, secure coding practices and network defence basics.",
   },
 ];
 

@@ -19,8 +19,8 @@ const Home = () => {
             exit="hidden"
             className="h1"
           >
-            Transforming Ideas <br /> Into{" "}
-            <span className="text-accent">Digital Reality</span>
+            Hi, I&apos;m Jella Praveen <br />
+            <span className="text-accent">Full Stack Developer</span>
           </motion.h1>
 
           <motion.p
@@ -30,10 +30,10 @@ const Home = () => {
             exit="hidden"
             className="max-w-sm xl:max-w-xl mx-auto xl:mx-0 mb-10 xl:mb-16"
           >
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptate,
-            exercitationem harum, quia nulla temporibus deleniti libero veniam
-            vero beatae numquam ducimus illum ab similique ipsam tempore fugit
-            quod laudantium debitis.
+            A passionate Computer Science Engineering student and aspiring Full
+            Stack Developer who enjoys building innovative web applications,
+            exploring cloud technologies and solving real-world problems through
+            technology.
           </motion.p>
 
           <div className="flex justify-center xl:hidden relative">

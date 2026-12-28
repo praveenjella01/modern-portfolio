@@ -15,48 +15,24 @@ const workSlides = {
     {
       images: [
         {
-          title: "title",
+          title: "SkillKollab",
           path: "/thumb1.jpg",
-          link: "http://example.com",
+          link: "https://skillkollab1.vercel.app",
         },
         {
-          title: "title",
+          title: "Nexa Digital Studio",
           path: "/thumb2.jpg",
-          link: "http://example.com",
+          link: "https://nexa-digital-studio-psi.vercel.app/",
         },
         {
-          title: "title",
+          title: "Smart Water Tank Monitoring",
           path: "/thumb3.jpg",
-          link: "http://example.com",
+          link: null,
         },
         {
-          title: "title",
+          title: "Sign Bridge",
           path: "/thumb4.jpg",
-          link: "http://example.com",
-        },
-      ],
-    },
-    {
-      images: [
-        {
-          title: "title",
-          path: "/thumb4.jpg",
-          link: "http://example.com",
-        },
-        {
-          title: "title",
-          path: "/thumb1.jpg",
-          link: "http://example.com",
-        },
-        {
-          title: "title",
-          path: "/thumb2.jpg",
-          link: "http://example.com",
-        },
-        {
-          title: "title",
-          path: "/thumb3.jpg",
-          link: "http://example.com",
+          link: null,
         },
       ],
     },
@@ -94,21 +70,31 @@ const WorkSlider = () => {
                     aria-hidden
                   />
 
-                  <div className="absolute bottom-0 translate-y-full group-hover:-translate-y-10 group-hover:xl:-translate-y-20 transition-all duration-300">
-                    <Link
-                      href={image.link}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="flex items-center gap-x-2 text-[13px] tracking-[0.2em]"
-                    >
-                      <div className="delay-100">LIVE</div>
-                      <div className="translate-y-[500%] group-hover:translate-y-0 transition-all duration-300 delay-150">
-                        PROJECT
-                      </div>
-                      <div className="text-xl translate-y-[500%] group-hover:translate-y-0 transition-all duration-300 delay-150">
-                        <BsArrowRight aria-hidden />
-                      </div>
-                    </Link>
+                  {/* Always visible project name at bottom */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-black/60 px-3 py-2">
+                    <div className="text-white text-[12px] font-semibold tracking-[0.1em] truncate">
+                      {image.title}
+                    </div>
+                  </div>
+
+                  {/* Hover: live link */}
+                  <div className="absolute bottom-8 translate-y-full group-hover:-translate-y-2 transition-all duration-300">
+                    {image.link && (
+                      <Link
+                        href={image.link}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="flex items-center gap-x-2 text-[13px] tracking-[0.2em]"
+                      >
+                        <div className="delay-100">LIVE</div>
+                        <div className="translate-y-[500%] group-hover:translate-y-0 transition-all duration-300 delay-150">
+                          PROJECT
+                        </div>
+                        <div className="text-xl translate-y-[500%] group-hover:translate-y-0 transition-all duration-300 delay-150">
+                          <BsArrowRight aria-hidden />
+                        </div>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

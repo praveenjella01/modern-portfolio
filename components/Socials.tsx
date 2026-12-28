@@ -1,44 +1,20 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import {
-  RiYoutubeLine,
-  RiInstagramLine,
-  RiFacebookLine,
-  RiDribbbleLine,
   RiGithubLine,
-  RiPinterestLine,
+  RiLinkedinLine,
 } from "react-icons/ri";
 
 export const socialData: { name: string; link: string; Icon: IconType }[] = [
   {
-    name: "YouTube",
-    link: "https://youtube.com",
-    Icon: RiYoutubeLine,
-  },
-  {
-    name: "Instagram",
-    link: "https://instagram.com",
-    Icon: RiInstagramLine,
-  },
-  {
-    name: "Facebook",
-    link: "https://facebook.com",
-    Icon: RiFacebookLine,
-  },
-  {
-    name: "Dribbble",
-    link: "https://dribbble.com",
-    Icon: RiDribbbleLine,
-  },
-  {
-    name: "Pinterest",
-    link: "https://pinterest.com",
-    Icon: RiPinterestLine,
-  },
-  {
     name: "Github",
-    link: "https://github.com/sanidhyy/modern-portfolio",
+    link: "https://github.com/praveenjella01",
     Icon: RiGithubLine,
+  },
+  {
+    name: "LinkedIn",
+    link: "https://www.linkedin.com/in/praveen-jella-b2954532a/",
+    Icon: RiLinkedinLine,
   },
 ];
 
@@ -53,7 +29,7 @@ const Socials = () => {
           target="_blank"
           rel="noreferrer noopener"
           className={`${
-            social.name === "Github"
+            social.name === "Github" || social.name === "LinkedIn"
               ? "bg-accent rounded-full p-1.25 hover:text-white"
               : "hover:text-accent"
           } transition-all duration-300`}

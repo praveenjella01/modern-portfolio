@@ -2,18 +2,19 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import CountUp from "react-countup";
 import {
   FaCss3,
-  FaFigma,
   FaHtml5,
   FaJs,
   FaReact,
-  FaWordpress,
+  FaPython,
+  FaJava,
+  FaGitAlt,
+  FaGithub,
+  FaLinux,
 } from "react-icons/fa";
+import { SiC, SiVite, SiVercel } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { SiFramer, SiNextdotjs } from "react-icons/si";
-import { TbBrandAdobePhotoshop, TbBrandAdobeXd } from "react-icons/tb";
 
 import Avatar from "@/components/Avatar";
 import Circles from "@/components/Circles";
@@ -22,7 +23,7 @@ import { fadeIn } from "@/variants";
 type AboutInfoItem = {
   title: string;
   stage?: string;
-  icons?: IconType[];
+  icons?: { Icon: IconType; name: string }[];
 };
 
 type AboutDataItem = {
@@ -35,33 +36,31 @@ const aboutData: AboutDataItem[] = [
     title: "skills",
     info: [
       {
-        title: "Web Development",
+        title: "Programming Languages",
         icons: [
-          FaHtml5,
-          FaCss3,
-          FaJs,
-          FaReact,
-          SiNextdotjs,
-          SiFramer,
-          FaWordpress,
+          { Icon: SiC, name: "C" },
+          { Icon: FaPython, name: "Python" },
+          { Icon: FaJava, name: "Java" },
+          { Icon: FaJs, name: "JavaScript" },
         ],
       },
       {
-        title: "UI/UX Design",
-        icons: [FaFigma, TbBrandAdobeXd, TbBrandAdobePhotoshop],
-      },
-    ],
-  },
-  {
-    title: "awards",
-    info: [
-      {
-        title: "Webby Awards - Honoree",
-        stage: "2011 - 2012",
+        title: "Frontend Development",
+        icons: [
+          { Icon: FaHtml5, name: "HTML5" },
+          { Icon: FaCss3, name: "CSS3" },
+          { Icon: FaReact, name: "React" },
+          { Icon: SiVite, name: "Vite" },
+        ],
       },
       {
-        title: "Adobe Design Achievement Awards - Finalist",
-        stage: "2009 - 2010",
+        title: "Tools & Platforms",
+        icons: [
+          { Icon: FaGitAlt, name: "Git" },
+          { Icon: FaGithub, name: "GitHub" },
+          { Icon: SiVercel, name: "Vercel" },
+          { Icon: FaLinux, name: "Linux" },
+        ],
       },
     ],
   },
@@ -69,33 +68,50 @@ const aboutData: AboutDataItem[] = [
     title: "experience",
     info: [
       {
-        title: "UX/UI Designer - XYZ Company",
-        stage: "2012 - 2023",
+        title: "AWS Fundamentals",
+        stage: "Cloud Computing",
       },
       {
-        title: "Web Developer - ABC Agency",
-        stage: "2010 - 2012",
+        title: "Cybersecurity Fundamentals",
+        stage: "Security",
       },
       {
-        title: "Intern - DEF Corporation",
-        stage: "2008 - 2010",
+        title: "IoT Development",
+        stage: "Embedded Systems",
       },
     ],
   },
   {
-    title: "credentials",
+    title: "projects",
     info: [
       {
-        title: "Web Development - ABC University, LA, CA",
-        stage: "2011",
+        title: "SkillKollab — Student Collaboration Platform",
+        stage: "Live",
       },
       {
-        title: "Computer Science Diploma - AV Technical Institute",
-        stage: "2009",
+        title: "Nexa Digital Studio — Agency Website",
+        stage: "Live",
       },
       {
-        title: "Certified Graphic Designer - ABC Institute, Los Angeles, CA",
-        stage: "2006",
+        title: "Smart Water Tank Monitoring — IoT Project",
+        stage: "Hardware",
+      },
+      {
+        title: "Sign Bridge — Sign Language Prototype",
+        stage: "Python / OpenCV",
+      },
+    ],
+  },
+  {
+    title: "education",
+    info: [
+      {
+        title: "B.Tech CSE — HITM, Hyderabad",
+        stage: "2022 – Present",
+      },
+      {
+        title: "Telangana, India",
+        stage: "Hyderabad",
       },
     ],
   },
@@ -113,12 +129,12 @@ const About = () => {
         initial="hidden"
         animate="show"
         exit="hidden"
-        className="hidden xl:flex absolute bottom-0 -left-92.5"
+        className="hidden xl:flex absolute bottom-0 -left-92.5 opacity-30 z-0"
       >
         <Avatar />
       </motion.div>
 
-      <div className="container mx-auto h-full flex flex-col items-center xl:flex-row gap-x-6">
+      <div className="container mx-auto h-full flex flex-col items-center xl:flex-row gap-x-6 relative z-10">
         <div className="flex-1 flex flex-col justify-center">
           <motion.h2
             variants={fadeIn("right", 0.2)}
@@ -127,8 +143,8 @@ const About = () => {
             exit="hidden"
             className="h2"
           >
-            Captivating <span className="text-accent">stories</span> birth
-            magnificent designs.
+            Building ideas into{" "}
+            <span className="text-accent">digital reality.</span>
           </motion.h2>
           <motion.p
             variants={fadeIn("right", 0.4)}
@@ -136,9 +152,10 @@ const About = () => {
             animate="show"
             className="max-w-125 mx-auto xl:mx-0 mb-6 xl:mb-12 px-2 xl:px-0"
           >
-            10 years ago, I begin freelancing as a developer. Since then,
-            I&apos;ve done remote work for agencies, consulted for startups, and
-            collabrated on digital products for business and consumer use.
+            I&apos;m a B.Tech CSE student at HITM, Hyderabad, with a passion
+            for full stack development, cloud technologies, and IoT. I love
+            turning ideas into real, working products — from web apps to
+            hardware-integrated systems.
           </motion.p>
 
           <motion.div
@@ -150,37 +167,37 @@ const About = () => {
             <div className="flex flex-1 xl:gap-x-6">
               <div className="relative flex-1 after:w-px after:h-full after:bg-white/10 after:absolute after:top-0 after:right-0">
                 <div className="text-2xl xl:text-4xl font-extrabold text-accent mb-2">
-                  <CountUp start={0} end={10} duration={5} />
+                  4
                 </div>
                 <div className="text-xs uppercase tracking-[1px] leading-[1.4] max-w-25">
-                  Years of experience.
+                  Projects built.
                 </div>
               </div>
 
               <div className="relative flex-1 after:w-px after:h-full after:bg-white/10 after:absolute after:top-0 after:right-0">
                 <div className="text-2xl xl:text-4xl font-extrabold text-accent mb-2">
-                  <CountUp start={0} end={250} duration={5} />
+                  4+
                 </div>
                 <div className="text-xs uppercase tracking-[1px] leading-[1.4] max-w-25">
-                  Satisfied clients.
+                  Tech stacks.
                 </div>
               </div>
 
               <div className="relative flex-1 after:w-px after:h-full after:bg-white/10 after:absolute after:top-0 after:right-0">
                 <div className="text-2xl xl:text-4xl font-extrabold text-accent mb-2">
-                  <CountUp start={0} end={650} duration={5} />
+                  3
                 </div>
                 <div className="text-xs uppercase tracking-[1px] leading-[1.4] max-w-25">
-                  Finished projects.
+                  Cloud & IoT domains.
                 </div>
               </div>
 
               <div className="relative flex-1">
                 <div className="text-2xl xl:text-4xl font-extrabold text-accent mb-2">
-                  <CountUp start={0} end={8} duration={5} />
+                  CSE
                 </div>
                 <div className="text-xs uppercase tracking-[1px] leading-[1.4] max-w-25">
-                  Winning awards.
+                  B.Tech student.
                 </div>
               </div>
             </div>
@@ -219,10 +236,15 @@ const About = () => {
                 <div className="hidden md:flex">-</div>
                 <div>{item.stage}</div>
 
-                <div className="flex gap-x-4">
-                  {item.icons?.map((Icon, iconI) => (
-                    <div key={iconI} className="text-2xl text-white">
-                      <Icon />
+                <div className="flex gap-x-4 flex-wrap justify-center xl:justify-start">
+                  {item.icons?.map(({ Icon, name }, iconI) => (
+                    <div key={iconI} className="flex flex-col items-center gap-y-1">
+                      <div className="text-2xl text-white">
+                        <Icon />
+                      </div>
+                      <span className="text-[9px] text-white/50 uppercase tracking-wide">
+                        {name}
+                      </span>
                     </div>
                   ))}
                 </div>
