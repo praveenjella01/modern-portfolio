@@ -107,7 +107,7 @@ const aboutData: AboutDataItem[] = [
     info: [
       {
         title: "B.Tech CSE — HITM, Hyderabad",
-        stage: "2022 – Present",
+        stage: "Graduate on 2028",
       },
       {
         title: "Telangana, India",
