@@ -14,26 +14,52 @@ const sora = Sora({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
 });
 
+const SITE_URL = "https://modern-portfolio-sigma-one.vercel.app";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jella Praveen",
+  jobTitle: "Full Stack Developer",
+  url: `${SITE_URL}/`,
+  email: "mailto:praveenjella2025@gmail.com",
+  sameAs: ["https://github.com/praveenjella01"],
+};
+
 export const metadata: Metadata = {
-  title: "Jella Praveen | Full Stack Developer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Jella Praveen | Full Stack Developer",
+    template: "%s | Jella Praveen",
+  },
   description:
-    "Jella Praveen — Full Stack Developer and B.Tech CSE student at HITM, Hyderabad. Portfolio of web, cloud, IoT and software projects.",
+    "Jella Praveen is a Computer Science Engineering student passionate about software development, building modern web applications and exploring cloud and IoT technologies.",
   keywords: [
+    "Jella Praveen",
+    "jella praveen",
+    "full stack developer",
+    "portfolio",
+    "computer science engineering student",
+    "web development",
     "react",
     "next",
     "nextjs",
-    "html",
-    "css",
+    "typescript",
     "javascript",
-    "portfolio",
-    "full stack developer",
-    "jella praveen",
-    "cse student",
-    "hyderabad",
     "IoT",
-    "aws",
+    "cloud",
+    "hyderabad",
   ],
   authors: [{ name: "Jella Praveen" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/`,
+    title: "Jella Praveen | Full Stack Developer",
+    siteName: "Jella Praveen Portfolio",
+  },
   other: {
     "theme-color": "#f13024",
   },
@@ -49,6 +75,10 @@ export default function RootLayout({
       <body
         className={`${sora.variable} font-sora page bg-site text-white bg-cover bg-no-repeat relative`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <TopLeftImg />
         <Nav />
         <Header />
