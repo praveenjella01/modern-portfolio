@@ -56,6 +56,8 @@ modern-portfolio/
     |-- globals.css
     |-- layout.tsx
     |-- page.tsx
+    |-- robots.ts
+    |-- sitemap.ts
     |-- template.tsx
   |- components/
     |-- Avatar.tsx
